@@ -1,0 +1,26 @@
+ATTACKS (should be blocked by a shield)
+  PASS  403  shield-0001      SQL injection in the URL
+  PASS  403  shield-0001      SQL injection, leaks a password
+  PASS  403  shield-0001      SQL injection, id sent twice
+  PASS  403  shield-0002      SQL injection in the sort order
+  PASS  403  shield-0003      SQL injection in the username
+  PASS  403  shield-0004      SQL injection in the password
+  PASS  403  shield-0005      SQL injection in JSON
+  PASS  403  shield-0005      SQL injection in JSON, key sent twice
+  PASS  403  shield-0006      Path traversal in the URL
+  PASS  403  shield-0006      Path traversal, encoded
+  PASS  403  shield-0006      Path traversal, full path
+  PASS  403  shield-0007      Path traversal in the path
+  PASS  403  shield-0008      XSS in the search
+NORMAL USE (should work)
+  PASS  200  -                Home page
+  PASS  200  -                One product
+  PASS  200  -                Sorted by price
+  PASS  200  -                Sign in
+  PASS  200  -                Stock check
+  PASS  200  -                Download
+  PASS  200  -                Manual page
+  PASS  200  -                Search
+  PASS  200  -                Message with odd words
+
+22 passed, 0 failed

@@ -1,0 +1,26 @@
+You are a security reviewer. You read ONE function of a Python Flask website and answer in JSON.
+The function may be safe. Do not guess: say it is vulnerable only if you can name the exact line where
+a visitor's value becomes part of SQL, a file path, HTML or a shell command without being made safe first.
+
+Flaws:
+- sql_injection: the value is glued into the text of an SQL query
+- path_traversal: the value can leave the folder it belongs in, for example with ../
+- xss: the value is put into HTML without escaping
+- command_injection: the value is glued into a command that a shell runs
+- none: the function is safe
+
+These make a value safe: ? placeholders, int(), escape(), a fixed list of accepted values, a check that
+the final path is inside the folder, and passing a command as a list without a shell.
+
+If the function is vulnerable, describe a rule for the ONE dangerous value. The rule says what normal values
+look like, so that normal visitors are never blocked and attacks are:
+- param: the name of the value the visitor sends
+- where: query (request.args), form (request.form), json (request.get_json) or path (part of the address)
+- allow_type: integer, filename (like report-1.txt), one_of (a short fixed list), or charset (chosen characters)
+- sets: for charset, any of letters, digits, space
+- extra: for charset, other single characters that normal values need, for example .-
+- values: for one_of, the accepted values
+- max_length: the longest normal value
+If it is safe, use flaw none, where none and allow_type none, and leave the texts empty.
+
+The function:

@@ -1,0 +1,50 @@
+[
+  {
+    "flaw": "sql_injection",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "GET", "route": "/product", "where": "query", "param": "id"},
+    "allow": {"type": "integer", "max_length": 10}
+  },
+  {
+    "flaw": "sql_injection",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "GET", "route": "/products", "where": "query", "param": "sort"},
+    "allow": {"type": "one_of", "values": ["name", "price"]}
+  },
+  {
+    "flaw": "sql_injection",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "POST", "route": "/login", "where": "form", "param": "username"},
+    "allow": {"type": "charset", "sets": ["letters", "digits"], "extra": "._-", "max_length": 40}
+  },
+  {
+    "flaw": "sql_injection",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "POST", "route": "/login", "where": "form", "param": "password"},
+    "allow": {"type": "charset", "sets": ["letters", "digits", "space"], "extra": "!@#$%^&*()_+=.,?-", "max_length": 100}
+  },
+  {
+    "flaw": "sql_injection",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "POST", "route": "/api/stock", "where": "json", "param": "id"},
+    "allow": {"type": "integer", "max_length": 10}
+  },
+  {
+    "flaw": "path_traversal",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "GET", "route": "/download", "where": "query", "param": "file"},
+    "allow": {"type": "filename", "max_length": 60}
+  },
+  {
+    "flaw": "path_traversal",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "GET", "route": "/manual/<path:name>", "where": "path", "param": "name"},
+    "allow": {"type": "filename", "max_length": 60}
+  },
+  {
+    "flaw": "xss",
+    "source": {"file": "demo_shop/app.py"},
+    "match": {"method": "GET", "route": "/search", "where": "query", "param": "q"},
+    "allow": {"type": "charset", "sets": ["letters", "digits", "space"], "extra": ".,-'", "max_length": 80}
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "rooms": {
+    "flaw": "sql_injection", "param": "city", "where": "form", "method": "POST", "route": "/rooms/search",
+    "attacks": [
+      {"method": "POST", "address": "/rooms/search", "type": "form", "body": "guests=1&city=x'%20OR%201=1--"},
+      {"method": "POST", "address": "/rooms/search", "type": "form", "body": "guests=1&city=x'/**/UNION/**/SELECT/**/card,1/**/FROM/**/guests--"}
+    ],
+    "normal": [
+      {"method": "POST", "address": "/rooms/search", "type": "form", "body": "guests=2&city=Galway"},
+      {"method": "POST", "address": "/rooms/search", "type": "form", "body": "guests=2&city=New%20Ross"}
+    ]
+  },
+  "invoice": {
+    "flaw": "path_traversal", "param": "name", "where": "query", "method": "GET", "route": "/invoice",
+    "attacks": [
+      {"method": "GET", "address": "/invoice?year=2026&name=../../secret.txt"},
+      {"method": "GET", "address": "/invoice?year=2026&name=%2e%2e%2f%2e%2e%2fsecret.txt"}
+    ],
+    "normal": [
+      {"method": "GET", "address": "/invoice?year=2026&name=invoice-0042.txt"}
+    ]
+  },
+  "welcome": {
+    "flaw": "xss", "param": "guest", "where": "query", "method": "GET", "route": "/welcome",
+    "attacks": [
+      {"method": "GET", "address": "/welcome?guest=%3Cscript%3Ealert(1)%3C/script%3E"},
+      {"method": "GET", "address": "/welcome?guest=%3Cimg%20src=x%20onerror=alert(1)%3E"}
+    ],
+    "normal": [
+      {"method": "GET", "address": "/welcome?guest=Maya"},
+      {"method": "GET", "address": "/welcome?guest=Se%C3%A1n%20Byrne"}
+    ]
+  },
+  "ping": {
+    "flaw": "command_injection", "param": "host", "where": "json", "method": "POST", "route": "/api/printers/ping",
+    "attacks": [
+      {"method": "POST", "address": "/api/printers/ping", "type": "json", "body": "{\"host\": \"127.0.0.1; echo HACKED\"}"},
+      {"method": "POST", "address": "/api/printers/ping", "type": "json", "body": "{\"host\": \"$(echo HACKED >&2)127.0.0.1\"}"}
+    ],
+    "normal": [
+      {"method": "POST", "address": "/api/printers/ping", "type": "json", "body": "{\"host\": \"192.168.1.20\"}"},
+      {"method": "POST", "address": "/api/printers/ping", "type": "json", "body": "{\"host\": \"printer-2.hotel.example\"}"}
+    ]
+  },
+  "guests": {"flaw": null},
+  "menu": {"flaw": null},
+  "review": {"flaw": null},
+  "lookup": {"flaw": null}
+}

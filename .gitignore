@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: events, blocklist, shields
+data/
+logs/
+*.log
+
+# Editors, OS, backups
+.vscode/
+.idea/
+*.sw[op]
+.DS_Store
+*.bak

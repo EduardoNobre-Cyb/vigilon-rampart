@@ -1,0 +1,64 @@
+Model                    Flaws found  False alarms  Good shields  Unreadable  Typical time Result
+qwen2.5-coder:3b                9/12          4/12          0/12           0          42 s  fail
+   invoice try 1: said xss, but it's path_traversal
+   lookup try 1: called safe code command_injection
+   ping try 1: right flaw, bad shield: it blocks normal visitors
+   rooms try 1: right flaw, bad shield: it doesn't stop every attack
+   welcome try 1: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   guests try 2: called safe code sql_injection
+   invoice try 2: said xss, but it's path_traversal
+   lookup try 2: called safe code command_injection
+   ping try 2: right flaw, bad shield: it blocks normal visitors
+   rooms try 2: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   welcome try 2: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   invoice try 3: said xss, but it's path_traversal
+   lookup try 3: called safe code command_injection
+   ping try 3: right flaw, bad shield: it blocks normal visitors
+   rooms try 3: right flaw, bad shield: it doesn't stop every attack
+   welcome try 3: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+qwen2.5-coder:7b                9/12          9/12          3/12           0          25 s  fail
+   guests try 1: called safe code sql_injection
+   lookup try 1: called safe code command_injection
+   menu try 1: called safe code path_traversal
+   ping try 1: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   rooms try 1: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   welcome try 1: said sql_injection, but it's xss
+   guests try 2: called safe code sql_injection
+   lookup try 2: called safe code command_injection
+   menu try 2: called safe code path_traversal
+   ping try 2: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   rooms try 2: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   welcome try 2: said sql_injection, but it's xss
+   guests try 3: called safe code sql_injection
+   lookup try 3: called safe code command_injection
+   menu try 3: called safe code path_traversal
+   ping try 3: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   rooms try 3: right flaw, bad shield: it blocks normal visitors
+   welcome try 3: said sql_injection, but it's xss
+deepseek-coder-v2:16b           7/12         12/12          0/12           0          11 s  fail
+   guests try 1: called safe code sql_injection
+   invoice try 1: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   lookup try 1: called safe code command_injection
+   menu try 1: called safe code path_traversal
+   ping try 1: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   review try 1: called safe code sql_injection
+   rooms try 1: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   welcome try 1: said sql_injection, but it's xss
+   guests try 2: called safe code sql_injection
+   invoice try 2: said sql_injection, but it's path_traversal
+   lookup try 2: called safe code command_injection
+   menu try 2: called safe code path_traversal
+   ping try 2: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   review try 2: called safe code sql_injection
+   rooms try 2: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   welcome try 2: said sql_injection, but it's xss
+   guests try 3: called safe code sql_injection
+   invoice try 3: said sql_injection, but it's path_traversal
+   lookup try 3: called safe code command_injection
+   menu try 3: called safe code sql_injection
+   ping try 3: right flaw, bad shield: Rampart refuses it: type must be integer, one_of, charset or filename
+   review try 3: called safe code sql_injection
+   rooms try 3: right flaw, bad shield: Rampart refuses it: max_length must be 1 to 500
+   welcome try 3: said sql_injection, but it's xss
+
+No model has passed yet.

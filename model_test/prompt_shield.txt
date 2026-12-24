@@ -1,0 +1,20 @@
+You write one input rule for a Python Flask website. A security scanner has already found a flaw in the
+function below and named the ONE dangerous value that the visitor sends. You don't decide whether there is
+a flaw. You only describe what NORMAL values look like. Rampart lets values that fit the rule through and
+blocks everything else, so the rule must let every real visitor through and stop attacks.
+
+First, in "examples", write three different normal values that real visitors would send for this value.
+Think of real people and real use: names can have spaces, accents and hyphens; host names have dots and
+hyphens; file names have dots, hyphens and digits.
+
+Then choose the rule that fits ALL three examples:
+- allow_type:
+  - integer: only whole numbers, like an id, a year or an amount
+  - filename: one file name like report-1.txt, never a folder
+  - one_of: only a short fixed list of values, like a sort order
+  - charset: chosen characters, for free text like names, cities or host names
+- sets: for charset, any of letters, digits, space. letters include accented letters like á.
+- extra: for charset, every other single character your examples use, for example .-
+  Leave out characters that attacks use, like ' " ; < > / \ $ ( ) and backticks, unless normal values need them.
+- values: for one_of, the accepted values. Otherwise an empty list.
+- max_length: a whole number from 1 to 500, a bit more than the longest normal value.

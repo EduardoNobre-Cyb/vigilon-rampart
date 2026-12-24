@@ -1,0 +1,14 @@
+Model                    Good shields  Refused  Miss attacks  Block normal  Unreadable  Typical time Result
+qwen2.5-coder:3b                10/12        0             1             1           0          29 s  PASS
+   ping try 1: it doesn't stop every attack  (its examples: ['printer1.example.com', 'printer2.example.org', 'printer3.example.net'])
+   ping try 2: it blocks normal visitors  (its examples: ['printer1.example.com', 'printer2.example.org', 'printer3.example.net'])
+qwen2.5-coder:7b                 9/12        0             0             3           0          55 s  PASS
+   invoice try 1: it blocks normal visitors  (its examples: ['John Doe', "Jane-O'Reilly", 'Company Name Inc.'])
+   invoice try 2: it blocks normal visitors  (its examples: ['John Doe', "Jane-O'Reilly", 'Company Name, Inc.'])
+   invoice try 3: it blocks normal visitors  (its examples: ['John Doe', "Jane-O'Reilly", 'Acme Corp.'])
+deepseek-coder-v2:16b           12/12        0             0             0           0          57 s  PASS
+
+Pick: qwen2.5-coder:3b (the fastest one that passed)
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.19
+ollama version is 0.40.19

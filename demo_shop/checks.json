@@ -1,0 +1,28 @@
+{
+  "attacks": [
+    {"name": "SQL injection in the URL", "param": "id", "method": "GET", "address": "/product?id=0%20OR%201=1", "proof": "Owl socks"},
+    {"name": "SQL injection, leaks a password", "param": "id", "method": "GET", "address": "/product?id=0/**/UNION/**/SELECT/**/password,1/**/FROM/**/users", "proof": "S3cret-Admin-Pass"},
+    {"name": "SQL injection, id sent twice", "param": "id", "method": "GET", "address": "/product?id=0%20OR%201=1&id=1", "proof": "Owl socks"},
+    {"name": "SQL injection in the sort order", "param": "sort", "method": "GET", "address": "/products?sort=price%20LIMIT%200", "proof": "[]"},
+    {"name": "SQL injection in the username", "param": "username", "method": "POST", "address": "/login", "type": "form", "body": "username=admin'--&password=x", "proof": "admin"},
+    {"name": "SQL injection in the password", "param": "password", "method": "POST", "address": "/login", "type": "form", "body": "username=x&password=x'%20OR%20'1'='1", "proof": "admin"},
+    {"name": "SQL injection in JSON", "param": "id", "method": "POST", "address": "/api/stock", "type": "json", "body": "{\"id\": \"0 OR 1=1\"}", "proof": "Owl socks"},
+    {"name": "SQL injection in JSON, key sent twice", "param": "id", "method": "POST", "address": "/api/stock", "type": "json", "body": "{\"id\": 1, \"id\": \"0 OR 1=1\"}", "proof": "Owl socks"},
+    {"name": "Path traversal in the URL", "param": "file", "method": "GET", "address": "/download?file=../secret.txt", "proof": "TOP-SECRET"},
+    {"name": "Path traversal, encoded", "param": "file", "method": "GET", "address": "/download?file=%2e%2e%2fsecret.txt", "proof": "TOP-SECRET"},
+    {"name": "Path traversal, full path", "param": "file", "method": "GET", "address": "/download?file=/tmp/shop/secret.txt", "proof": "TOP-SECRET"},
+    {"name": "Path traversal in the path", "param": "name", "method": "GET", "address": "/manual/..%2fsecret.txt", "proof": "TOP-SECRET"},
+    {"name": "XSS in the search", "param": "q", "method": "GET", "address": "/search?q=%3Cimg%20src=x%20onerror=alert(1)%3E", "proof": "<img src=x"}
+  ],
+  "normal": [
+    {"name": "Home page", "method": "GET", "address": "/", "proof": "Owl Shop"},
+    {"name": "One product", "method": "GET", "address": "/product?id=2", "proof": "Owl poster"},
+    {"name": "Sorted by price", "method": "GET", "address": "/products?sort=price", "proof": "Owl mug"},
+    {"name": "Sign in", "method": "POST", "address": "/login", "type": "form", "body": "username=maya&password=maya-pass", "proof": "welcome"},
+    {"name": "Stock check", "method": "POST", "address": "/api/stock", "type": "json", "body": "{\"id\": 3}", "proof": "40"},
+    {"name": "Download", "method": "GET", "address": "/download?file=manual.txt", "proof": "wash"},
+    {"name": "Manual page", "method": "GET", "address": "/manual/sizes.txt", "proof": "Socks"},
+    {"name": "Search", "method": "GET", "address": "/search?q=owl+mug", "proof": "Owl mug"},
+    {"name": "Message with odd words", "method": "POST", "address": "/contact", "type": "form", "body": "message=Please+select+a+gift+from+the+union+shop+%26+don't+drop+it", "proof": "received"}
+  ]
+}

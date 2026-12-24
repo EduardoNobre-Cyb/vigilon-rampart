@@ -1,0 +1,26 @@
+ATTACKS (should be blocked by a shield)
+  FAIL  200  -                SQL injection in the URL
+  FAIL  403  suspicious_path  SQL injection, leaks a password
+  FAIL  200  -                SQL injection, id sent twice
+  FAIL  200  -                SQL injection in the sort order
+  FAIL  200  -                SQL injection in the username
+  FAIL  200  -                SQL injection in the password
+  FAIL  200  -                SQL injection in JSON
+  FAIL  200  -                SQL injection in JSON, key sent twice
+  FAIL  403  suspicious_path  Path traversal in the URL
+  FAIL  403  suspicious_path  Path traversal, encoded
+  FAIL  200  -                Path traversal, full path
+  FAIL  403  suspicious_path  Path traversal in the path
+  FAIL  200  -                XSS in the search
+NORMAL USE (should work)
+  PASS  200  -                Home page
+  PASS  200  -                One product
+  PASS  200  -                Sorted by price
+  PASS  200  -                Sign in
+  PASS  200  -                Stock check
+  PASS  200  -                Download
+  PASS  200  -                Manual page
+  PASS  200  -                Search
+  PASS  200  -                Message with odd words
+
+9 passed, 13 failed

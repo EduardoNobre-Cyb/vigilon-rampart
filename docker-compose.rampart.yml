@@ -1,0 +1,78 @@
+name: rampart
+
+services:
+  waf:
+    build:
+      context: .
+      dockerfile: docker/waf.Dockerfile
+    container_name: rampart-waf
+    restart: unless-stopped
+    environment:
+      WAF_DATA_DIR: /app/waf_data
+      WAF_API_TOKEN: ${WAF_API_TOKEN:?Set WAF_API_TOKEN in .env}
+      WAF_SITE: ${SITE:-shop}
+      WAF_UPSTREAM: http://site:5000
+      WAF_RATE_LIMIT: ${WAF_RATE_LIMIT:-300}
+      NTFY_URL: ${NTFY_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      BARK_URL: ${BARK_URL:-https://api.day.app}
+      BARK_KEY: ${BARK_KEY:-}
+      NOTIFY_ICON_URL: ${NOTIFY_ICON_URL:-}
+      NOTIFY_CLICK_URL: ${NOTIFY_CLICK_URL:-}
+      NOTIFY_MIN_SEVERITY: ${NOTIFY_MIN_SEVERITY:-medium}
+    ports:
+      - "127.0.0.1:5001:5001"   # control API, for the Rampart app
+      - "127.0.0.1:8000:8000"   # the protected site, for visitors
+    networks: [front, site_only]
+    volumes:
+      - ./data/waf/${SITE:-shop}:/app/waf_data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gui:
+    build:
+      context: .
+      dockerfile: docker/gui.Dockerfile
+    container_name: rampart-gui
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      WAF_URL: http://127.0.0.1:5001
+      WAF_API_TOKEN: ${WAF_API_TOKEN:?Set WAF_API_TOKEN in .env}
+      GUI_SECRET_KEY: ${GUI_SECRET_KEY:?Set GUI_SECRET_KEY in .env}
+      RAMPART_EMAIL: ${RAMPART_EMAIL:?Set RAMPART_EMAIL in .env}
+      RAMPART_NAME: ${RAMPART_NAME:-}
+      RAMPART_PASSWORD_HASH: ${RAMPART_PASSWORD_HASH:?Set RAMPART_PASSWORD_HASH in .env}
+      NTFY_URL: ${NTFY_URL:-https://ntfy.sh}
+      NTFY_TOPIC: ${NTFY_TOPIC:-}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      BARK_URL: ${BARK_URL:-https://api.day.app}
+      BARK_KEY: ${BARK_KEY:-}
+      NOTIFY_ICON_URL: ${NOTIFY_ICON_URL:-}
+      NOTIFY_CLICK_URL: ${NOTIFY_CLICK_URL:-}
+      GUI_HOST: ${GUI_BIND:-127.0.0.1}
+    depends_on:
+      - waf
+
+  # Broken on purpose. It has no "ports", and its network has no way out to the internet.
+  site:
+    build:
+      context: .
+      dockerfile: docker/site.Dockerfile
+      args:
+        SITE: ${SITE:-shop}
+    image: rampart-site-${SITE:-shop}
+    container_name: rampart-site
+    restart: unless-stopped
+    environment:
+      SITE_APP: ${SITE_APP:-app}
+    networks: [site_only]
+
+networks:
+  front:
+  site_only:
+    internal: true
